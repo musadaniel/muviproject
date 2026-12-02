@@ -355,7 +355,7 @@ function participatePage(lang) {
 async function writePage(path, markup) {
   const folder = new URL('.' + path, dist);
   await mkdir(folder,{recursive:true});
-  await writeFile(new URL('index.html',folder),markup);
+  await writeFile(new URL('index.html',folder),markup.replace(/[ \t]+$/gm,''));
 }
 const legacy = {
   '/programs':'/our-work/',

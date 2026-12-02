@@ -2,13 +2,14 @@
 
 This is a standalone bilingual site within the MuViProject repository. From the repository root, run `node taca/build.mjs` to generate the static site in `taca/dist/`. It has no package dependencies.
 
-Serve the contents of `taca/dist/` from the root of a static host. If the site is mounted below a path, set that path when building. For example, to mount it at `/muviproject/taca/`, run:
+The host publishes the checked-in static files under `taca/` at [muviproject.com/taca/](https://muviproject.com/taca/). From the repository root, regenerate and copy those files before committing a site update:
 
 ```sh
-TACA_BASE_PATH=/muviproject/taca node taca/build.mjs
+TACA_BASE_PATH=/taca node taca/build.mjs
+cp -R taca/dist/. taca/
 ```
 
-Publish the generated files at the corresponding URL. The host should serve directory indexes for links such as `archive/` and `es/`.
+When deleting a published page, remove its previously generated folder as well. Keep the editable source in `build.mjs`, `content/` and `public/`.
 
 ## Content
 
